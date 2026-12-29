@@ -1,12 +1,12 @@
-# car2 — Four-Node Drive-by-Wire Vehicle
+# car2, Four-Node Drive-by-Wire Vehicle
 
 A full-size electric vehicle converted to drive-by-wire: four Teensy 4.1 nodes on a 250 kbit/s CAN
 bus (master, throttle, steering, brake), driven from a guarded keyboard teleop on a laptop. Every
 command carries a sequence number and a CRC, every node runs its own watchdog, and the vehicle
 refuses to move until steering has been referenced and the e-stop is cleared.
 
-I designed and built the system end to end — the electrical hardware, every actuator interface, the
-CAN protocol, and all four nodes' firmware — leading one other engineer on the build.
+I designed and built the system end to end: the electrical hardware, every actuator interface and the
+CAN protocol, and I wrote the firmware for all four nodes. I led one other engineer on the build.
 
 <p align="center">
   <img src="handoffs/2026-10-20-vehicle-control-and-steering-tuning/history/schematic-r01/01-can-network.svg" width="85%" alt="CAN network architecture">
@@ -14,7 +14,7 @@ CAN protocol, and all four nodes' firmware — leading one other engineer on the
 
 | | |
 |---|---|
-| Nodes | 4 × Teensy 4.1 — master, throttle, steering, brake |
+| Nodes | 4 × Teensy 4.1, master, throttle, steering, brake |
 | Bus | CAN 2.0B @ 250 kbit/s, sequence number + CRC on every command frame |
 | Host link | USB serial @ 115200 to a Windows Python teleop (WASD) |
 | Throttle | MCP4725 12-bit DAC → VOTOL EM-70 motor controller, plus gear select lines |
@@ -81,7 +81,7 @@ with a hard 85 % cap in firmware.
 reference, 24 000 pulses/s maximum at 51 200 pulses/s² acceleration.
 
 **Brake.** A linear actuator driven through an H-bridge (apply on GPIO18, release on GPIO19) with
-ADC position feedback: 74 released, roughly 127–135 at first grab, 277 applied, 564 at full travel.
+ADC position feedback: 74 released, roughly 127 to 135 at first grab, 277 applied, 564 at full travel.
 
 ---
 
@@ -121,6 +121,6 @@ which also carries the setup, protocol and operating instructions.
 
 ## Credits
 
-Built at Cal Poly Pomona. I led the build and wrote the hardware and firmware; teammate
+Built at Cal Poly Pomona. I led the build, designed the hardware and wrote the firmware for all four nodes. Teammate
 [@tapateoleo-source](https://github.com/tapateoleo-source) contributed to the repository during
 development.
